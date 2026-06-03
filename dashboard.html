@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>COZMOH PIXEL — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+  <header class="topnav">
+    <div class="topnav-left">
+      <button class="hamburger" onclick="toggleSidebar()">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="brand">
+        <div class="logo-wrap">
+          <img src="images.png" alt="COZMOH PIXEL" class="logo-svg" />
+        </div>
+        <span class="brand-name">COZMOH <span class="brand-accent">PIXEL</span></span>
+      </div>
+    </div>
+    <nav class="topnav-links">
+      <a href="#" class="nav-link active">Home</a>
+    </nav>
+    <div class="topnav-right">
+      <div class="user-pill" onclick="window.location.href='login.html'" style="cursor:pointer">
+        <i class="fas fa-user-circle profile-icon"></i>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" placeholder="Search..." />
+      </div>
+      <nav class="sidenav">
+        <a href="#" class="sidenav-item active" onclick="showDashboard(); return false;"><span class="nav-icon"><i
+              class="fas fa-th-large"></i></span>Dashboard</a>
+      </nav>
+      <a href="#" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </aside>
+
+    <main class="main" id="main-content">
+      <div id="dashboard-home">
+        <header class="page-header">
+          <div class="page-header-left">
+            <h1 class="page-title">Dashboard Overview</h1>
+            <p class="page-sub">Welcome back! Here's what's happening today.</p>
+          </div>
+          <div class="page-header-right">
+            <button class="btn-primary">
+              <i class="fas fa-plus"></i> New Project
+            </button>
+          </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card stat-purple">
+            <i class="fas fa-project-diagram stat-icon"></i>
+            <div class="stat-info">
+              <div class="stat-value">24</div>
+              <div class="stat-label">Active Projects</div>
+            </div>
+            <span class="stat-trend up">↑ 12%</span>
+          </div>
+
+          <div class="stat-card stat-blue">
+            <i class="fas fa-users stat-icon"></i>
+            <div class="stat-info">
+              <div class="stat-value">156</div>
+              <div class="stat-label">Team Members</div>
+            </div>
+            <span class="stat-trend up">↑ 8%</span>
+          </div>
+
+          <div class="stat-card stat-green">
+            <i class="fas fa-check-circle stat-icon"></i>
+            <div class="stat-info">
+              <div class="stat-value">89%</div>
+              <div class="stat-label">Completion Rate</div>
+            </div>
+            <span class="stat-trend up">↑ 5%</span>
+          </div>
+
+          <div class="stat-card stat-orange">
+            <i class="fas fa-clock stat-icon"></i>
+            <div class="stat-info">
+              <div class="stat-value">342</div>
+              <div class="stat-label">Hours Tracked</div>
+            </div>
+            <span class="stat-trend down">↓ 3%</span>
+          </div>
+        </div>
+
+        <!-- Mid Row: Projects + Activity -->
+        <div class="mid-row">
+          <!-- Projects -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Active Projects</h3>
+              <a href="#" class="link-accent">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="project-list">
+              <div class="project-item">
+                <span class="project-dot dot-purple"></span>
+                <div class="project-info">
+                  <div class="project-name">Website Redesign</div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:75%"></div>
+                  </div>
+                </div>
+                <span class="project-pct">75%</span>
+              </div>
+              <div class="project-item">
+                <span class="project-dot dot-blue"></span>
+                <div class="project-info">
+                  <div class="project-name">Mobile App Development</div>
+                  <div class="progress-bar">
+                    <div class="progress-fill fill-blue" style="width:45%"></div>
+                  </div>
+                </div>
+                <span class="project-pct">45%</span>
+              </div>
+              <div class="project-item">
+                <span class="project-dot dot-green"></span>
+                <div class="project-info">
+                  <div class="project-name">API Integration</div>
+                  <div class="progress-bar">
+                    <div class="progress-fill fill-green" style="width:92%"></div>
+                  </div>
+                </div>
+                <span class="project-pct">92%</span>
+              </div>
+              <div class="project-item">
+                <span class="project-dot dot-orange"></span>
+                <div class="project-info">
+                  <div class="project-name">Database Migration</div>
+                  <div class="progress-bar">
+                    <div class="progress-fill fill-orange" style="width:28%"></div>
+                  </div>
+                </div>
+                <span class="project-pct">28%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Activity</h3>
+              <span class="badge-live"><span class="live-dot"></span>Live</span>
+            </div>
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="act-icon act-purple">
+                  <i class="fas fa-code"></i>
+                </div>
+                <div>
+                  <div class="act-main"><strong>Sarah Chen</strong> pushed new code to <strong>develop</strong> branch</div>
+                  <div class="act-time">2 minutes ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon act-green">
+                  <i class="fas fa-check"></i>
+                </div>
+                <div>
+                  <div class="act-main"><strong>Mike Johnson</strong> completed task <strong>User Authentication</strong></div>
+                  <div class="act-time">15 minutes ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon act-blue">
+                  <i class="fas fa-comment"></i>
+                </div>
+                <div>
+                  <div class="act-main"><strong>Emily Davis</strong> commented on <strong>Design Review</strong></div>
+                  <div class="act-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="act-icon act-orange">
+                  <i class="fas fa-star"></i>
+                </div>
+                <div>
+                  <div class="act-main"><strong>John Smith</strong> marked milestone <strong>Phase 2</strong> complete</div>
+                  <div class="act-time">3 hours ago</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Quick Actions + Team -->
+        <div class="bottom-row">
+          <!-- Quick Actions -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Quick Actions</h3>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-btn">
+                <i class="fas fa-file-alt"></i>
+                <span>New Document</span>
+              </button>
+              <button class="quick-btn">
+                <i class="fas fa-calendar-plus"></i>
+                <span>Schedule Meeting</span>
+              </button>
+              <button class="quick-btn">
+                <i class="fas fa-user-plus"></i>
+                <span>Invite Member</span>
+              </button>
+              <button class="quick-btn">
+                <i class="fas fa-chart-line"></i>
+                <span>View Reports</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Team Members -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Team Members</h3>
+              <a href="#" class="link-accent">Manage <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="client-list">
+              <div class="client-row">
+                <div class="client-avatar ca-purple">SC</div>
+                <div class="client-info">
+                  <div class="client-name">Sarah Chen</div>
+                  <div class="client-sub">Frontend Developer</div>
+                </div>
+                <span class="client-status status-active">Active</span>
+              </div>
+              <div class="client-row">
+                <div class="client-avatar ca-blue">MJ</div>
+                <div class="client-info">
+                  <div class="client-name">Mike Johnson</div>
+                  <div class="client-sub">Backend Engineer</div>
+                </div>
+                <span class="client-status status-active">Active</span>
+              </div>
+              <div class="client-row">
+                <div class="client-avatar ca-green">ED</div>
+                <div class="client-info">
+                  <div class="client-name">Emily Davis</div>
+                  <div class="client-sub">UI/UX Designer</div>
+                </div>
+                <span class="client-status status-review">Meeting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Chart -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Performance Overview</h3>
+            <div class="chart-controls">
+              <button class="chart-btn active" data-period="week">Week</button>
+              <button class="chart-btn" data-period="month">Month</button>
+              <button class="chart-btn" data-period="year">Year</button>
+            </div>
+          </div>
+          <div class="chart-container">
+            <canvas id="performanceChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Tasks Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Upcoming Tasks</h3>
+            <a href="#" class="link-accent">View All <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Task Name</th>
+                  <th>Assigned To</th>
+                  <th>Priority</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="task-name">
+                      <i class="fas fa-circle task-indicator task-high"></i>
+                      Implement user authentication
+                    </div>
+                  </td>
+                  <td>
+                    <div class="assignee">
+                      <div class="assignee-avatar">SC</div>
+                      <span>Sarah Chen</span>
+                    </div>
+                  </td>
+                  <td><span class="priority-badge priority-high">High</span></td>
+                  <td>Jun 5, 2026</td>
+                  <td><span class="status-badge status-progress">In Progress</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button class="action-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="task-name">
+                      <i class="fas fa-circle task-indicator task-medium"></i>
+                      Design landing page mockup
+                    </div>
+                  </td>
+                  <td>
+                    <div class="assignee">
+                      <div class="assignee-avatar">ED</div>
+                      <span>Emily Davis</span>
+                    </div>
+                  </td>
+                  <td><span class="priority-badge priority-medium">Medium</span></td>
+                  <td>Jun 7, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button class="action-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="task-name">
+                      <i class="fas fa-circle task-indicator task-low"></i>
+                      Update documentation
+                    </div>
+                  </td>
+                  <td>
+                    <div class="assignee">
+                      <div class="assignee-avatar">MJ</div>
+                      <span>Mike Johnson</span>
+                    </div>
+                  </td>
+                  <td><span class="priority-badge priority-low">Low</span></td>
+                  <td>Jun 10, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button class="action-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="task-name">
+                      <i class="fas fa-circle task-indicator task-high"></i>
+                      Fix critical bugs
+                    </div>
+                  </td>
+                  <td>
+                    <div class="assignee">
+                      <div class="assignee-avatar">MJ</div>
+                      <span>Mike Johnson</span>
+                    </div>
+                  </td>
+                  <td><span class="priority-badge priority-high">High</span></td>
+                  <td>Jun 4, 2026</td>
+                  <td><span class="status-badge status-progress">In Progress</span></td>
+                  <td>
+                    <div class="action-btns">
+                      <button class="action-btn" title="Edit"><i class="fas fa-edit"></i></button>
+                      <button class="action-btn" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+      <iframe id="cozmoh-frame" src=""
+        style="display:none; width:100%; height:100%; border:none; border-radius:12px;"></iframe>
+    </main>
+  </div>
+  
+  <!-- BACKDROP FOR MOBILE OVERLAY -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+
+  <script src="app.js"></script>
+  <script src="tools.js"></script>
+  <script>
+    // Dynamically render tools on load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTools();
+      initializeChart();
+      // On mobile screens, start with the sidebar collapsed/hidden
+      if (window.innerWidth <= 768) {
+        document.getElementById('sidebar').classList.add('collapsed');
+      }
+    });
+
+    // Initialize Performance Chart
+    let performanceChart = null;
+    const chartData = {
+      week: {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        data: [65, 78, 72, 85, 91, 83, 88]
+      },
+      month: {
+        labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+        data: [72, 78, 85, 89]
+      },
+      year: {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        data: [65, 68, 72, 75, 78, 82, 85, 88, 86, 89, 91, 93]
+      }
+    };
+
+    function initializeChart(period = 'week') {
+      const ctx = document.getElementById('performanceChart');
+      if (!ctx) return;
+
+      const data = chartData[period];
+
+      if (performanceChart) {
+        performanceChart.destroy();
+      }
+
+      performanceChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [{
+            label: 'Performance Score',
+            data: data.data,
+            borderColor: '#4f46e5',
+            backgroundColor: 'rgba(79, 70, 229, 0.1)',
+            tension: 0.4,
+            fill: true,
+            pointRadius: 4,
+            pointBackgroundColor: '#4f46e5',
+            pointBorderColor: '#fff',
+            pointBorderWidth: 2,
+            pointHoverRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: '#111827',
+              padding: 12,
+              titleColor: '#fff',
+              bodyColor: '#fff',
+              borderColor: '#4f46e5',
+              borderWidth: 1,
+              displayColors: false,
+              callbacks: {
+                label: function(context) {
+                  return 'Score: ' + context.parsed.y + '%';
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: {
+                callback: function(value) {
+                  return value + '%';
+                },
+                color: '#9ca3af',
+                font: {
+                  size: 11
+                }
+              },
+              grid: {
+                color: '#e9eaf0',
+                drawBorder: false
+              }
+            },
+            x: {
+              ticks: {
+                color: '#9ca3af',
+                font: {
+                  size: 11
+                }
+              },
+              grid: {
+                display: false
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Chart period buttons
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('chart-btn')) {
+        document.querySelectorAll('.chart-btn').forEach(btn => btn.classList.remove('active'));
+        e.target.classList.add('active');
+        const period = e.target.dataset.period;
+        initializeChart(period);
+      }
+    });
+
+    function renderTools() {
+      const sidenav = document.querySelector('.sidenav');
+      if (!sidenav) return;
+
+      // Keep only the first link (Dashboard) and remove others
+      const dashboardLink = sidenav.querySelector('.sidenav-item');
+      sidenav.innerHTML = '';
+      if (dashboardLink) {
+        sidenav.appendChild(dashboardLink);
+      }
+
+      // Dynamically add all tools from tools.js
+      dashboardTools.forEach((tool) => {
+        const a = document.createElement('a');
+        a.href = '#';
+        a.className = 'sidenav-item';
+        a.onclick = function (e) {
+          e.preventDefault();
+          loadTool(tool.id);
+        };
+        a.innerHTML = `<span class="nav-icon"><i class="${tool.icon}"></i></span>${tool.name}`;
+        sidenav.appendChild(a);
+      });
+    }
+
+    function loadTool(toolId) {
+      const tool = dashboardTools.find(t => t.id === toolId);
+      if (!tool) return;
+
+      // Hide dashboard home
+      document.getElementById('dashboard-home').style.display = 'none';
+
+      // Show and load iframe
+      var frame = document.getElementById('cozmoh-frame');
+      frame.src = tool.url;
+      frame.style.display = 'block';
+      frame.style.height = 'calc(100vh - 120px)'; // Account for topnav and padding
+
+      // Update sidebar active class
+      const toolIndex = dashboardTools.findIndex(t => t.id === toolId);
+      updateActiveNavItem(toolIndex + 1);
+
+      // On mobile, automatically close sidebar after choosing a tool
+      if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        sidebar.classList.add('collapsed');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    function showDashboard() {
+      // Hide iframe
+      var frame = document.getElementById('cozmoh-frame');
+      frame.style.display = 'none';
+      frame.src = '';
+
+      // Show dashboard home
+      document.getElementById('dashboard-home').style.display = 'block';
+
+      // Update sidebar active class
+      updateActiveNavItem(0);
+
+      // On mobile, automatically close sidebar after choosing Dashboard
+      if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        sidebar.classList.add('collapsed');
+        backdrop.classList.remove('active');
+      }
+    }
+
+    function updateActiveNavItem(index) {
+      const items = document.querySelectorAll('.sidenav-item');
+      items.forEach(el => el.classList.remove('active'));
+      if (items[index]) items[index].classList.add('active');
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      
+      sidebar.classList.toggle('collapsed');
+      
+      if (window.innerWidth <= 768) {
+        if (sidebar.classList.contains('collapsed')) {
+          backdrop.classList.remove('active');
+        } else {
+          backdrop.classList.add('active');
+        }
+      }
+    }
+
+    // Ensure sidebar starts collapsed on mobile on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('sidebar');
+        sidebar.classList.add('collapsed');
+      }
+    });
+
+    // Handle window resize - close sidebar when switching to mobile
+    window.addEventListener('resize', () => {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      
+      if (window.innerWidth <= 768) {
+        if (!sidebar.classList.contains('collapsed')) {
+          backdrop.classList.add('active');
+        }
+      } else {
+        sidebar.classList.remove('collapsed');
+        backdrop.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+
+</html>
